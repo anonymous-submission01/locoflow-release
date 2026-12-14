@@ -1,0 +1,29 @@
+# Install the locoflow package in editable mode from the repository root:
+#
+#   pip install -e .
+#
+# Install the pinned dependencies first, with environment.yml or requirements.txt.
+# They are not listed here, so that pip does not replace the pinned versions.
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locoflow"
+version = "1.0.0"
+description = "Longitudinal cocycle flow in the latent space of a shape model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools]
+packages = ["locoflow", "locoflow.metrics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]

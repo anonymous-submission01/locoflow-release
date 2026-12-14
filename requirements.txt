@@ -1,0 +1,9 @@
+# Python 3.10
+torch==2.0.0
+numpy==1.26.3
+scipy==1.11.4
+pandas==2.1.4
+matplotlib==3.7.1
+scikit-learn==1.2.2
+# tests only
+pytest>=7.4

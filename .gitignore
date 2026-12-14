@@ -1,0 +1,14 @@
+# data and outputs are never part of the repository
+data/*
+!data/.gitkeep
+outputs/
+*.pt
+*.pth
+*.npz
+*.npy
+*.csv
+*.pkl
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

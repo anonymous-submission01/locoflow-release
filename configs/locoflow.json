@@ -1,0 +1,77 @@
+{
+  "_comment": "All hyperparameters of LoCoFlow. Keys that start with an underscore are comments. docs/USAGE.md explains every section.",
+  "shape_model": {
+    "_comment": "Randomized PCA on the training meshes. fit_components are fitted and the first 'components' are kept.",
+    "components": 128,
+    "fit_components": 150,
+    "iterated_power": 5,
+    "random_state": 42,
+    "code_std_floor": 1e-8
+  },
+  "model": {
+    "_comment": "Network sizes. Ages are scaled to the training age range inside the network.",
+    "width": 256,
+    "residual_blocks": 2,
+    "dropout": 0.3,
+    "disease_head": true
+  },
+  "loss": {
+    "_comment": "Loss weights. rand_low and rand_high bound the random composition age. scale_floor is the smallest loss scale.",
+    "code": 0.25,
+    "mesh": 1.0,
+    "visit": 100.0,
+    "rand": 100.0,
+    "inv": 50.0,
+    "rand_low": 0.2,
+    "rand_high": 0.8,
+    "scale_floor": 1e-6
+  },
+  "training": {
+    "_comment": "best.pt is chosen from epoch consistency_ramp_epochs onward. Set threads to null to keep the PyTorch default.",
+    "epochs": 180,
+    "batch_size": 96,
+    "pairs_per_epoch": 4096,
+    "learning_rate": 5e-5,
+    "min_learning_rate": 3e-5,
+    "weight_decay": 0.01,
+    "grad_clip_norm": 1.0,
+    "consistency_ramp_epochs": 10,
+    "early_stopping_patience": 40,
+    "early_stopping_min_delta": 1e-5,
+    "threads": 16
+  },
+  "evaluation": {
+    "_comment": "History predictions use at most history_max_scans earlier scans.",
+    "history_max_scans": 4,
+    "long_follow_up_years": 6.0
+  },
+  "velocity": {
+    "_comment": "Settings of Fig. 2 (eligible_*, procrustes_iterations) and Fig. 5 (all others).",
+    "eligible_min_scans": 3,
+    "eligible_min_span_years": 1.0,
+    "procrustes_iterations": 8,
+    "trajectory_years": 10,
+    "age_limit": 95.0,
+    "window_min_years": 1.0,
+    "rate_window_min_years": 2.0,
+    "bins": [0, 2, 4, 6, 8, 10, 13],
+    "bin_min_subjects": 4,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 12345
+  },
+  "timing": {
+    "_comment": "Settings of Fig. 6.",
+    "repeats": 50,
+    "warmup": 5,
+    "horizon_years": 2.0
+  },
+  "structures": {
+    "_comment": "Values here change the shared values for one structure. Both structures use the shared values.",
+    "hippocampus": {
+      "_comment": "Left hippocampus, template with 2,746 vertices."
+    },
+    "lateral_ventricle": {
+      "_comment": "Left lateral ventricle, template with 8,346 vertices."
+    }
+  }
+}

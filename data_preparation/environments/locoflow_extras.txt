@@ -1,0 +1,15 @@
+# Packages added to the LoCoFlow environment (../../environment.yml, Python 3.10) for the data-preparation steps
+# that need no external tool: clinical.py, meshes.py (manifest, raw, smooth, gates, prepare, validate), qc.py,
+# split.py, build_dataset.py. Install inside the activated LoCoFlow environment:
+#
+#   pip install -r data_preparation/environments/locoflow_extras.txt
+#
+# numpy 1.26.3, scipy 1.11.4 and pandas 2.1.4 come from the LoCoFlow environment; the versions below are the ones
+# the paper's meshes were made with (surface extraction is reproduced byte for byte with them).
+nibabel==5.3.3
+scikit-image==0.24.0
+trimesh==4.0.8
+networkx==3.2.1
+imageio==2.35.1
+tifffile==2023.8.12
+lazy_loader==0.4
