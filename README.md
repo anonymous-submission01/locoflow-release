@@ -7,8 +7,7 @@ network, so no ODE solver is needed, however far apart the two ages are.
 This repository accompanies an anonymous IPMI 2027 submission. It contains the
 LoCoFlow model, its training and evaluation code, the pipeline that turns MRI into
 meshes, and the scripts that produce Tables 1 to 3 and Figs. 2, 5 and 6 of the
-paper. The baseline methods, Figs. 3 and 4 and the turntable of Fig. 2 below
-have no code here. No data, latent codes or trained weights are included.
+paper.
 
 
 ## What you need
